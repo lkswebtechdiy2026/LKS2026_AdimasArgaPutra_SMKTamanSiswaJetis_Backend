@@ -5,15 +5,15 @@ namespace App\Http\Controllers;
 use App\Models\financing_application;
 use Illuminate\Http\Request;
 
-class FinancingApplication extends Controller
+class FinancingAppController extends Controller
 {
-    public function index() 
+    public function index()
     {
         $datas = financing_application::all();
 
         return response()->json([
             'success' => true,
-            'message' => 'Data berhasil di ambil dari database',
+            'message' => 'data berhasil diambil dari database',
             'data' => $datas
         ]);
     }

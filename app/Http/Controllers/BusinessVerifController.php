@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\business_verification;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class BusinessVerifController extends Controller
@@ -19,7 +20,7 @@ class BusinessVerifController extends Controller
         ]);
     }
 
-    public function store(Request $request, string $id)
+    public function store(Request $request)
     {
         $datas = $request->validate([
             'nama_usaha' => 'required|string|max:255',
@@ -31,12 +32,12 @@ class BusinessVerifController extends Controller
             'rejected_reason' => 'nullable'
         ]);
 
-        $data = business_verification::create($datas);
+        $user = User::where('id')->create($datas);
 
         return response()->json([
             'success' => true,
             'message' => 'Pengajuan Berhasil!!',
-            'data' => $data
+            'data' => $user
         ]);
     }
 }
