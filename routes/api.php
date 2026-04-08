@@ -21,4 +21,4 @@ Route::post('/business-verifications', [BusinessVerifController::class, 'store']
 // Route::patch('/business-verifications/{id}/approve')
 
 //Financing
-Route::get('/financing-applications', [FinancingApplication::class, 'index']);
+// Route::get('/financing-applications', [financingappcon])
