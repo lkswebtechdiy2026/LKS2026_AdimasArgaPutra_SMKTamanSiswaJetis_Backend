@@ -10,6 +10,7 @@ class business_verification extends Model
     use HasUuids;
 
     protected $fillable = [
+        'user_id',
         'nama_usaha',
         'nib',
         'npwp',
